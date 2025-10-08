@@ -4,7 +4,7 @@ import Root from "../Root/Root";
 import Home from "../Pages/Home";
 import Apps from "../Pages/Apps/Apps";
 import Installation from "../Pages/Installation/Installation";
-
+import CartDetails from "../Pages/CartDetails/CartDetails";
 export const router = createBrowserRouter([
   {
     path: "/",
@@ -21,6 +21,10 @@ export const router = createBrowserRouter([
       {
         path: "/installation",
         element: <Installation />,
+      },
+      {
+        path: "/cartDetails/:id",
+        element: <CartDetails />,
       },
     ],
   },

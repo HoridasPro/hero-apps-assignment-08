@@ -1,7 +1,5 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
- 
-
 const useHooks = () => {
   const [apps, setApps] = useState([]);
   const [loading, setLoading] = useState(true);

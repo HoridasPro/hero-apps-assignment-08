@@ -69,14 +69,18 @@ const Navbar = () => {
         <figure>
           <img className="w-[30px]" src={NavImg} alt="" />
         </figure>
-          <h3 className=" font-bold bg-gradient-to-r from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent">HERO.IO</h3>
+        <h3 className=" font-bold bg-gradient-to-r from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent">
+          HERO.IO
+        </h3>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1">{links}</ul>
       </div>
       <div className="navbar-end ">
-       
-        <a className="rounded-sm text-white btn bg-gradient-to-r from-[#632EE3] to-[#9F62F2]"><FaGithub />Contribute</a>
+        <a className="rounded-sm text-white btn bg-gradient-to-r from-[#632EE3] to-[#9F62F2]">
+          <FaGithub />
+          Contribute
+        </a>
       </div>
     </div>
   );
