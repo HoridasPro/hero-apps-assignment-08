@@ -1,9 +1,12 @@
 import React from 'react';
+import Banner from '../Bannder/Banner';
+import MainCarts from '../MainCarts/MainCarts';
 
 const Home = () => {
   return (
     <div>
-      <h1>Hello I am Home</h1>
+       <Banner></Banner>
+       <MainCarts></MainCarts>
     </div>
   );
 };
