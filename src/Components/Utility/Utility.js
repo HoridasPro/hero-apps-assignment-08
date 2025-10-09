@@ -19,4 +19,10 @@ const addToBookDB = (id) => {
     return false;
   }
 };
-export { addToBookDB, getBookData };
+
+const removeStoredData = (id) => {
+  const storedData = getBookData();
+  const updatedData = storedData.filter((storeddId) => storeddId !== id);
+  localStorage.setItem("readList", JSON.stringify(updatedData));
+};
+export { addToBookDB, getBookData, removeStoredData };

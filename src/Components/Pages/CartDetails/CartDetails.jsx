@@ -7,6 +7,7 @@ import likeImg from "../../../assets/like.png";
 import { addToBookDB, getBookData } from "../../Utility/Utility";
 import { useEffect, useState } from "react";
 import Rechart from "../../Rechart/Rechart";
+import { SiX } from "react-icons/si";
 
 const CartDetails = () => {
   const { id } = useParams();
@@ -29,7 +30,7 @@ const CartDetails = () => {
   if (!singCart) {
     return <h1>Loading.....</h1>;
   }
-  const { image, downloads, ratingAvg, reviews, ratings, description } =
+  const { image, downloads, ratingAvg, reviews, ratings, description,size } =
     singCart;
 
   return (
@@ -79,7 +80,7 @@ const CartDetails = () => {
             onClick={handleInstall}
             className="rounded-lg text-white btn text-[18px] font-semibold bg-[#00d390] mt-5"
           >
-            {installed ? "Installed" : "Install Now (291 MB)"}
+            {installed ? "Installed" : `Install Now${size}MB`}
           </button>
         </div>
       </div>

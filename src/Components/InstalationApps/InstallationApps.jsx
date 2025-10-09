@@ -1,16 +1,28 @@
 import { useEffect, useState } from "react";
 import useHooks from "../Hooks/useHooks";
 import InstallationApp from "./../InstallationApp/InstallationApp";
-import { getBookData } from "../Utility/Utility";
+import { getBookData, removeStoredData } from "../Utility/Utility";
+import { FaCaretLeft } from "react-icons/fa";
 const InstallationApps = () => {
   const [apps] = useHooks();
   const [installation, setInstallation] = useState([]);
   const [sort, setSort] = useState("");
   const handleSort = (type) => {
     setSort(type);
-    if (type === "pages") {
-      const sortedByPages = [...installation].sort((a, b) => a.size - b.size);
-      console.log(sortedByPages);
+    if (type === "High to Low") {
+      const sortedByHighToLow = [...installation].sort(
+        (a, b) => b.size - a.size
+      );
+      setInstallation(sortedByHighToLow);
+      // setInstallation(sortedByPages)
+    }
+    setSort(type);
+    if (type === "Low to High") {
+      const sortedByLowToHigh = [...installation].sort(
+        (a, b) => a.size - b.size
+      );
+      console.log(sortedByLowToHigh);
+      setInstallation(sortedByLowToHigh);
       // setInstallation(sortedByPages)
     }
   };
@@ -21,10 +33,15 @@ const InstallationApps = () => {
         storedAppsData.includes(app.id)
       );
       setInstallation(installtionApps);
-      console.log(installtionApps);
+
     }
   }, [apps]);
 
+  const RemoveUnstall = (id) => {
+    const updated = installation.filter((app) => app.id !== id);
+    setInstallation(updated);
+    removeStoredData(id);
+  };
   return (
     <div className="max-w-6xl mx-auto">
       <div className="text-center">
@@ -40,21 +57,27 @@ const InstallationApps = () => {
           {installation.length} Apps Found
         </h3>
         <details className="dropdown">
-          <summary className="btn m-1">
-            Sort by size :{sort ? sort : ""}
+          <summary className="btn m-1 flex items-center gap-1 peer">
+            Sort by size <FaCaretLeft />
+            {sort ? sort : ""}
           </summary>
+
           <ul className="menu dropdown-content bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
             <li>
-              <a onClick={() => handleSort("pages")}>High to Low{}</a>
+              <a onClick={() => handleSort("High to Low")}>High to Low{}</a>
             </li>
             <li>
-              <a onClick={() => handleSort("ratings")}>Low to High</a>
+              <a onClick={() => handleSort("Low to High")}>Low to High</a>
             </li>
           </ul>
         </details>
       </div>
       {installation.map((installationApp) => (
-        <InstallationApp installationApp={installationApp}></InstallationApp>
+        <InstallationApp
+          key={installationApp.id}
+          RemoveUnstall={RemoveUnstall}
+          installationApp={installationApp}
+        ></InstallationApp>
       ))}
     </div>
   );
