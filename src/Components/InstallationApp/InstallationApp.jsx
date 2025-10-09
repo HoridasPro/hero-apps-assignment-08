@@ -2,7 +2,7 @@ import React from "react";
 import { MdOutlineFileDownload } from "react-icons/md";
 import { FaStar } from "react-icons/fa";
 const InstallationApp = ({ installationApp }) => {
-  const { image } = installationApp;
+  const { image,size } = installationApp;
   return (
     <div className="max-w-6xl mx-auto mt-5">
       <div className="flex justify-between shadow-2xl p-3 rounded-2xl">
@@ -24,7 +24,7 @@ const InstallationApp = ({ installationApp }) => {
                   <FaStar />
                 </span>
                 <span className="mr-3 text-[#ff8811] font-bold">20</span>
-                <span className="mr-2 font-semibold text-[#627382]">200mb</span>
+                <span className="mr-2 font-semibold text-[#627382]">{size} mb</span>
               </p>
             </div>
           </div>

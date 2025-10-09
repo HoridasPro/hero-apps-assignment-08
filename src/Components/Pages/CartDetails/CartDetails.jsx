@@ -6,6 +6,7 @@ import useHooks from "../../Hooks/useHooks";
 import likeImg from "../../../assets/like.png";
 import { addToBookDB, getBookData } from "../../Utility/Utility";
 import { useEffect, useState } from "react";
+import Rechart from "../../Rechart/Rechart";
 
 const CartDetails = () => {
   const { id } = useParams();
@@ -28,7 +29,8 @@ const CartDetails = () => {
   if (!singCart) {
     return <h1>Loading.....</h1>;
   }
-  const { image, downloads, ratingAvg, reviews } = singCart;
+  const { image, downloads, ratingAvg, reviews, ratings, description } =
+    singCart;
 
   return (
     <>
@@ -80,6 +82,14 @@ const CartDetails = () => {
             {installed ? "Installed" : "Install Now (291 MB)"}
           </button>
         </div>
+      </div>
+
+      <div className="max-w-6xl mx-auto">
+        <Rechart ratings={ratings}></Rechart>
+      </div>
+      <div className="max-w-6xl mx-auto mt-10">
+        <h2 className="text-[22px] font-semibold text-[#001931]">Description</h2>
+        <p className="text-[18px] font-normal text-[#627382]">{description}</p>
       </div>
     </>
   );
