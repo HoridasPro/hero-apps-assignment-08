@@ -8,7 +8,7 @@ const Cart = ({ cart }) => {
   return (
     <>
       <Link to={`/cartDetails/${id}`}>
-        <div className="card shadow-2xl p-6 rounded-2xl">
+        <div className="card shadow-2xl p-6 rounded-2xl h-[350px] ">
           <figure className="bg-gray-300 h-[200px] rounded-2xl p-2">
             <img className="w-[300px] object-cover" src={image} alt="" />
           </figure>

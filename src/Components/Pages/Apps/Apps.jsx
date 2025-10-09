@@ -13,7 +13,7 @@ const Apps = () => {
         </p>
         <div className="flex justify-between mt-5">
           <h3 className="text-[#001931] text-[22px] font-semibold">
-            (132) Apps Found
+            (20) Apps Found
           </h3>
           <div className="relative">
             <IoSearch className="absolute left-[12px]  translate-y-9/10 text-gray-500" />

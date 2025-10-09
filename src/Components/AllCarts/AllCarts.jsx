@@ -4,7 +4,6 @@ import AllCart from "../AllCart/AllCart";
 
 const AllCarts = () => {
   const [apps] = useHooks();
-  console.log(apps);
   return (
     <div className="max-w-6xl grid grid-cols-4 gap-5 mx-auto my-10">
       {apps.map((allCart) => (

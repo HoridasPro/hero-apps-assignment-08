@@ -5,10 +5,13 @@ import Home from "../Pages/Home";
 import Apps from "../Pages/Apps/Apps";
 import Installation from "../Pages/Installation/Installation";
 import CartDetails from "../Pages/CartDetails/CartDetails";
+import ErrorPage from "../ErrorPage/ErrorPage";
+
 export const router = createBrowserRouter([
   {
     path: "/",
     Component: Root,
+    errorElement: <ErrorPage />,
     children: [
       {
         path: "/home",
