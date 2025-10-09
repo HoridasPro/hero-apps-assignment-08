@@ -1,4 +1,3 @@
-import React from "react";
 import useHooks from "../Hooks/useHooks";
 import Cart from "../cart/cart";
 const MainCarts = () => {
