@@ -12,7 +12,7 @@ const MainCarts = () => {
           Explore All Trending Apps on the Market developed by us
         </p>
       </div>
-      <div className="max-w-6xl grid grid-cols-4 gap-5 mx-auto my-10">
+      <div className="max-w-6xl grid md:grid-cols-4 grid-cols-1 gap-5 mx-auto my-10">
         {apps.slice(0, 8).map((cart) => (
           <Cart key={cart.id} cart={cart}></Cart>
         ))}

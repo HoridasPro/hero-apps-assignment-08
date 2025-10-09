@@ -1,13 +1,12 @@
 import React from "react";
 import { MdOutlineFileDownload } from "react-icons/md";
 import { FaStar } from "react-icons/fa";
-
 const AllCart = ({ allCart }) => {
   const { image, title, downloads, ratingAvg } = allCart;
   return (
     <div className="card shadow-2xl p-6 rounded-2xl">
       <figure className="bg-gray-300 h-[200px] rounded-2xl p-2">
-        <img className="w-[300px] object-cover" src={image} alt="" />
+        <img className="md:w-[300px] w-[200px] object-cover" src={image} alt="" />
       </figure>
       <h2 className="font-normal pt-3"> {title}</h2>
       <div className="flex justify-between mt-3">

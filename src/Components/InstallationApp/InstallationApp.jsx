@@ -1,11 +1,11 @@
 import React from "react";
 import { MdOutlineFileDownload } from "react-icons/md";
 import { FaStar } from "react-icons/fa";
-const InstallationApp = ({ installationApp,RemoveUnstall }) => {
-  const { image, size,id } = installationApp;
-  const handleRemove=()=>{
-    RemoveUnstall(id)
-  }
+const InstallationApp = ({ installationApp, RemoveUnstall }) => {
+  const { image, size, id } = installationApp;
+  const handleRemove = () => {
+    RemoveUnstall(id);
+  };
   return (
     <div className="max-w-6xl mx-auto mt-5">
       <div className="flex justify-between shadow-2xl p-3 rounded-2xl">
@@ -16,7 +16,7 @@ const InstallationApp = ({ installationApp,RemoveUnstall }) => {
           <div className="ml-6">
             <h1 className="text-[20px] font-medium text-[#001931]">
               Forest: Focus for Productivity
-            </h1> 
+            </h1>
             <div>
               <p className="flex items-center">
                 <span className="mr-1 text-[#00d390]">
@@ -34,7 +34,10 @@ const InstallationApp = ({ installationApp,RemoveUnstall }) => {
             </div>
           </div>
         </div>
-        <button onClick={handleRemove} className="rounded-lg text-white btn text-[18px] font-semibold bg-[#00d390] mt-5">
+        <button
+          onClick={handleRemove}
+          className="rounded-lg text-white btn text-[18px] font-semibold bg-[#00d390] mt-5"
+        >
           Uninstall
         </button>
       </div>

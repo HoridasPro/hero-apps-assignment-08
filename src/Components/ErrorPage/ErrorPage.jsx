@@ -1,6 +1,5 @@
 import React from "react";
 import errorPage from "../../assets/error-404.png";
-
 const ErrorPage = () => {
   return (
     <div>

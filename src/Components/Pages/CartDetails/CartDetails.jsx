@@ -1,4 +1,3 @@
-// import React, { useEffect, useState } from "react";
 import { MdOutlineFileDownload } from "react-icons/md";
 import { FaStar } from "react-icons/fa";
 import { useParams } from "react-router";
@@ -7,12 +6,9 @@ import likeImg from "../../../assets/like.png";
 import { addToBookDB, getBookData } from "../../Utility/Utility";
 import { useEffect, useState } from "react";
 import Rechart from "../../Rechart/Rechart";
-import { SiX } from "react-icons/si";
-
 const CartDetails = () => {
   const { id } = useParams();
   const CartId = parseInt(id);
-
   const [apps] = useHooks();
   const singCart = apps.find((singleCart) => singleCart.id === CartId);
   const [installed, setInstalled] = useState(false);
@@ -30,7 +26,7 @@ const CartDetails = () => {
   if (!singCart) {
     return <h1>Loading.....</h1>;
   }
-  const { image, downloads, ratingAvg, reviews, ratings, description,size } =
+  const { image, downloads, ratingAvg, reviews, ratings, description, size } =
     singCart;
 
   return (
@@ -89,7 +85,9 @@ const CartDetails = () => {
         <Rechart ratings={ratings}></Rechart>
       </div>
       <div className="max-w-6xl mx-auto mt-10">
-        <h2 className="text-[22px] font-semibold text-[#001931]">Description</h2>
+        <h2 className="text-[22px] font-semibold text-[#001931]">
+          Description
+        </h2>
         <p className="text-[18px] font-normal text-[#627382]">{description}</p>
       </div>
     </>

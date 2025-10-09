@@ -2,7 +2,6 @@ import React from "react";
 import NavImg from "../../assets/logo.png";
 import { NavLink } from "react-router";
 import { FaGithub } from "react-icons/fa";
-
 const Navbar = () => {
   const links = (
     <>

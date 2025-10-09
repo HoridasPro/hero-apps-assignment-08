@@ -15,7 +15,6 @@ const InstallationApps = () => {
         (a, b) => b.size - a.size
       );
       setInstallation(sortedByHighToLow);
-      // setInstallation(sortedByPages)
     }
     setSort(type);
     if (type === "Low to High") {
@@ -24,7 +23,6 @@ const InstallationApps = () => {
       );
       console.log(sortedByLowToHigh);
       setInstallation(sortedByLowToHigh);
-      // setInstallation(sortedByPages)
     }
   };
   useEffect(() => {
@@ -33,7 +31,6 @@ const InstallationApps = () => {
       const installtionApps = apps.filter((app) =>
         storedAppsData.includes(app.id)
       );
-
       setInstallation(installtionApps);
     }
   }, [apps]);
@@ -43,25 +40,23 @@ const InstallationApps = () => {
     setInstallation(updated);
     removeStoredData(id);
   };
-
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 3000);
+    }, 1000);
     return () => clearTimeout(timer);
   }, []);
-
   return (
-    <div className="max-w-6xl mx-auto my-10">
+    <div>
       {loading ? (
         <div className="flex justify-center items-center h-[300px]">
           <img
             src={loadingImg}
             alt="loading"
-            className="w-24 h-24 animate-spin duration-300"
+            className="w-24 h-24 animate-spin"
           />
-           <h2 className="text-2xl font-semibold text-gray-600">
+          <h2 className="text-2xl font-semibold text-gray-600">
             Loading apps...
           </h2>
         </div>
@@ -85,7 +80,6 @@ const InstallationApps = () => {
                   Sort by size <FaCaretLeft />
                   {sort ? sort : ""}
                 </summary>
-
                 <ul className="menu dropdown-content bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
                   <li>
                     <a onClick={() => handleSort("High to Low")}>

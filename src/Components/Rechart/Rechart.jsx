@@ -1,8 +1,6 @@
 import React from "react";
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
-
-const Rechart = ({ratings}) => {
-  // console.log(ratings);
+const Rechart = ({ ratings }) => {
   return (
     <div className="w-full h-[300px] mt-10">
       <h1 className="text-[22px] font-semibold text-[#001931]">Ratings</h1>
@@ -18,5 +16,3 @@ const Rechart = ({ratings}) => {
 };
 
 export default Rechart;
-
- 

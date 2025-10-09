@@ -8,20 +8,20 @@ const Home = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 3000);
+    }, 1000);
     return () => clearTimeout(timer);
   }, []);
   return (
     <>
-      <div className="max-w-6xl mx-auto my-10">
+      <div>
         {loading ? (
           <div className="flex justify-center items-center h-[300px]">
             <img
               src={loadingImg}
               alt="loading"
-              className="w-24 h-24 animate-spin duration-300"
+              className="w-24 h-24 animate-spin"
             />
-            <h2 className="text-6xl font-semibold text-gray-600 animate-pulse">
+            <h2 className="text-2xl font-semibold text-gray-600">
               Loading apps...
             </h2>
           </div>
