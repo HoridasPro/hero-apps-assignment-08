@@ -1,12 +1,12 @@
-import React from "react";
-
+// import React, { useEffect, useState } from "react";
+import InstallationApps from "../../InstalationApps/InstallationApps";
+// import useHooks from "../../Hooks/useHooks";
+// import { getBookData } from "../../Utility/Utility";
 const Installation = () => {
   return (
     <div>
-      <h1>Your Installed Apps</h1>
-      <p>Explore All Trending Apps on the Market developed by us</p>
+      <InstallationApps></InstallationApps>
     </div>
   );
 };
-
 export default Installation;
