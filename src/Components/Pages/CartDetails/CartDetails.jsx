@@ -3,9 +3,13 @@ import { FaStar } from "react-icons/fa";
 import { useParams } from "react-router";
 import useHooks from "../../Hooks/useHooks";
 import likeImg from "../../../assets/like.png";
-import { addToBookDB, getBookData } from "../../Utility/Utility";
 import { useEffect, useState } from "react";
 import Rechart from "../../Rechart/Rechart";
+import { toast, ToastContainer } from "react-toastify";
+import { addToBookDB, getBookData } from "../../Utility/Utility";
+// import ErrorPage from "../../ErrorPage/ErrorPage";
+import NotPageFound from "../../NotPageFound/NotPageFound";
+
 const CartDetails = () => {
   const { id } = useParams();
   const CartId = parseInt(id);
@@ -18,26 +22,36 @@ const CartDetails = () => {
       setInstalled(true);
     }
   }, [CartId]);
+
   const handleInstall = () => {
-    const success = addToBookDB(CartId);
-    if (success) setInstalled(true);
+    const storedData = addToBookDB(CartId);
+    if (storedData) {
+      setInstalled(true);
+      toast("✅ App Install Successfully !", {
+        position: "top-center",
+        autoClose: 2000,
+        style: { backgroundColor: "#fff", color: "#000" },
+      });
+    } else {
+      toast("Already Installed!");
+    }
   };
 
   if (!singCart) {
-    return <h1>Loading.....</h1>;
+    return <NotPageFound></NotPageFound>
   }
   const { image, downloads, ratingAvg, reviews, ratings, description, size } =
     singCart;
 
   return (
     <>
-      <div className="flex max-w-6xl mx-auto mt-5 border-b border-b-gray-400">
+      <div className="flex max-w-6xl mx-auto justify-center mt-5 border-b border-b-gray-400 flex-col md:flex-row">
         <figure className="bg-gray-300 h-[250px] rounded-2xl p-2 flex justify-center items-center">
           <img className="w-[300px] object-cover" src={image} alt="" />
         </figure>
         <div className="b ml-10 w-full mb-5">
           <div className="border-b border-b-gray-400 ">
-            <h2 className="text-[30px] text-[#001931] font-bold">
+            <h2 className="text-[30px] text-[#001931] font-bold mt-5">
               SmPlan:ToDo List with Reminder
             </h2>
             <p className="text-[20px] font-bold mb-5">
@@ -71,6 +85,7 @@ const CartDetails = () => {
               <h1 className="font-[800] text-[40px]">{reviews}</h1>
             </div>
           </div>
+
           <button
             disabled={installed}
             onClick={handleInstall}
@@ -90,6 +105,7 @@ const CartDetails = () => {
         </h2>
         <p className="text-[18px] font-normal text-[#627382]">{description}</p>
       </div>
+      <ToastContainer />
     </>
   );
 };

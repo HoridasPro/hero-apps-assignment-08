@@ -7,9 +7,13 @@ const Cart = ({ cart }) => {
   return (
     <>
       <Link to={`/cartDetails/${id}`}>
-        <div className="card shadow-2xl p-6 rounded-2xl h-[350px] ">
+        <div className="card shadow-2xl md:p-6 p-6 rounded-2xl h-[350px] bg-white">
           <figure className="bg-gray-300 h-[200px] rounded-2xl p-2">
-            <img className="md:w-[300px] w-[200px] object-cover" src={image} alt="" />
+            <img
+              className="md:w-[300px] w-[200px] object-cover"
+              src={image}
+              alt=""
+            />
           </figure>
           <h2 className="font-normal pt-3"> {title}</h2>
           <div className="flex justify-between mt-3">

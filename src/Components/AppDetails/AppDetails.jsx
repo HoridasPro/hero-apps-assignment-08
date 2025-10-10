@@ -6,7 +6,6 @@ const AppDetails = () => {
   console.log(apps);
   return (
     <div>
-      <h1>Hello I am app details</h1>
       <CartDetails></CartDetails>
     </div>
   );

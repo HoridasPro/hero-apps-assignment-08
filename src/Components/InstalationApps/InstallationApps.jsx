@@ -4,20 +4,22 @@ import InstallationApp from "./../InstallationApp/InstallationApp";
 import { getBookData, removeStoredData } from "../Utility/Utility";
 import { FaCaretLeft } from "react-icons/fa";
 import loadingImg from "../../assets/logo.png";
+import { toast, ToastContainer } from "react-toastify";
 const InstallationApps = () => {
   const [apps] = useHooks();
   const [installation, setInstallation] = useState([]);
   const [sort, setSort] = useState("");
+
   const handleSort = (type) => {
     setSort(type);
-    if (type === "High to Low") {
+    if (type === "High-Low") {
       const sortedByHighToLow = [...installation].sort(
         (a, b) => b.size - a.size
       );
       setInstallation(sortedByHighToLow);
     }
     setSort(type);
-    if (type === "Low to High") {
+    if (type === "Low-High") {
       const sortedByLowToHigh = [...installation].sort(
         (a, b) => a.size - b.size
       );
@@ -37,6 +39,13 @@ const InstallationApps = () => {
 
   const RemoveUnstall = (id) => {
     const updated = installation.filter((app) => app.id !== id);
+     toast("✅ App Install Successfully !", {
+      position: "top-center",
+      autoClose: 2000,
+      style: { backgroundColor: "#fff", color: "#000" },
+    });
+
+
     setInstallation(updated);
     removeStoredData(id);
   };
@@ -62,12 +71,12 @@ const InstallationApps = () => {
         </div>
       ) : (
         <>
-          <div className="max-w-6xl mx-auto">
+          <div className="max-w-6xl mx-auto md:p-0 p-2 ">
             <div className="text-center">
-              <h1 className="text-[45px] font-bold text-[#001931]">
+              <h1 className="text-[45px] font-bold text-[#001931] md:leading-[65px] leading-[50px]">
                 Your Installed Apps
               </h1>
-              <p className="text-[#627382] text-[18px] font-normal">
+              <p className="text-[#627382] text-[18px] font-normal md:p-2 p-2">
                 Explore All Trending Apps on the Market developed by us
               </p>
             </div>
@@ -82,12 +91,10 @@ const InstallationApps = () => {
                 </summary>
                 <ul className="menu dropdown-content bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
                   <li>
-                    <a onClick={() => handleSort("High to Low")}>
-                      High to Low{}
-                    </a>
+                    <a onClick={() => handleSort("High-Low")}>High-Low{}</a>
                   </li>
                   <li>
-                    <a onClick={() => handleSort("Low to High")}>Low to High</a>
+                    <a onClick={() => handleSort("Low-High")}>Low-High</a>
                   </li>
                 </ul>
               </details>
@@ -102,6 +109,7 @@ const InstallationApps = () => {
           </div>
         </>
       )}
+          <ToastContainer />
     </div>
   );
 };
