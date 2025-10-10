@@ -8,11 +8,10 @@ const ErrorPage = () => {
       </figure>
       <div className="text-center mb-5">
         <h1 className="text-[45px] font-semibold text-[#001931">
-          OPPS!! APP NOT FOUND{" "}
+        Oops, page not found!
         </h1>
         <p className="text-[18px] font-normal text-[#627382]">
-          The App you are requesting is not found on our system. please try
-          another apps
+         The page you are looking for is not available.
         </p>
       </div>
       <button className="flex mx-auto rounded-lg text-white btn bg-gradient-to-r from-[#632EE3] to-[#9F62F2]">

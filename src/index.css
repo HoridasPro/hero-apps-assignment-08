@@ -3,7 +3,7 @@
   themes: light --default;
 }
 body {
-  @apply bg-[#F5F5F5]; /* Tailwind class ব্যবহার */
+  @apply bg-[#F5F5F5];
   min-height: 100vh;
   margin: 0;
 }

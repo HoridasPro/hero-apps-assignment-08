@@ -1,13 +1,10 @@
 import React from "react";
 import { MdOutlineFileDownload } from "react-icons/md";
 import { FaStar } from "react-icons/fa";
-
-
 const InstallationApp = ({ installationApp, RemoveUnstall }) => {
   const { image, size, id, downloads, ratingAvg } = installationApp;
   const handleRemove = () => {
     RemoveUnstall(id);
-   
   };
   return (
     <div className="max-w-6xl mx-auto mt-5 bg-white">
@@ -48,10 +45,8 @@ const InstallationApp = ({ installationApp, RemoveUnstall }) => {
           Uninstall
         </button>
       </div>
-  
     </div>
   );
 };
 
 export default InstallationApp;
-

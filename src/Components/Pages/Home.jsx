@@ -1,13 +1,10 @@
-// import React, { useEffect, useState } from "react";
 import Banner from "../Bannder/Banner";
 import MainCarts from "../MainCarts/MainCarts";
 import ShowButton from "../ShowButton/ShowButton";
 import loadingImg from "../../assets/logo.png";
- 
- 
 import useHooks from "../Hooks/useHooks";
 const Home = () => {
-  const [, loading] = useHooks();
+  const [,loading] = useHooks();
   if (loading) {
     return (
       <div className="flex justify-center items-center h-[300px]">
@@ -22,7 +19,6 @@ const Home = () => {
       </div>
     );
   }
-
   return (
     <>
       <div>

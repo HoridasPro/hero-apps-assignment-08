@@ -7,9 +7,7 @@ import { useEffect, useState } from "react";
 import Rechart from "../../Rechart/Rechart";
 import { toast, ToastContainer } from "react-toastify";
 import { addToBookDB, getBookData } from "../../Utility/Utility";
-// import ErrorPage from "../../ErrorPage/ErrorPage";
-import NotPageFound from "../../NotPageFound/NotPageFound";
-
+import NotPageFound from "../../NotPage/NotPageFound";
 const CartDetails = () => {
   const { id } = useParams();
   const CartId = parseInt(id);
@@ -36,22 +34,20 @@ const CartDetails = () => {
       toast("Already Installed!");
     }
   };
-
   if (!singCart) {
-    return <NotPageFound></NotPageFound>
+    return <NotPageFound></NotPageFound>;
   }
   const { image, downloads, ratingAvg, reviews, ratings, description, size } =
     singCart;
-
   return (
     <>
-      <div className="flex max-w-6xl mx-auto justify-center mt-5 border-b border-b-gray-400 flex-col md:flex-row">
+      <div className="md:flex max-w-6xl mx-auto md:justify-center mt-5 border-b border-b-gray-400  ">
         <figure className="bg-gray-300 h-[250px] rounded-2xl p-2 flex justify-center items-center">
           <img className="w-[300px] object-cover" src={image} alt="" />
         </figure>
-        <div className="b ml-10 w-full mb-5">
-          <div className="border-b border-b-gray-400 ">
-            <h2 className="text-[30px] text-[#001931] font-bold mt-5">
+        <div className="md:ml-10 w-full mb-5  ">
+          <div className="border-b border-b-gray-400 md:text-start text-center">
+            <h2 className="text-[30px] text-[#001931] font-bold mt-5 ">
               SmPlan:ToDo List with Reminder
             </h2>
             <p className="text-[20px] font-bold mb-5">
@@ -61,41 +57,38 @@ const CartDetails = () => {
               </span>
             </p>
           </div>
-
-          <div className="flex mt-5 text-start mx-auto">
-            <div className="leading-[40px] mr-20">
+          <div className="flex mt-5 text-start mx-auto flex-col md:flex-row">
+            <div className="leading-[40px] mr-20 md:text-start text-center">
               <span className="  items-center bg-[#f1f5e8] rounded-sm text-[#00d390]">
-                <MdOutlineFileDownload />
+                <MdOutlineFileDownload/>
               </span>
               <p className="font-normal">Downloads</p>
               <h1 className="font-[800] text-[40px]">{downloads}</h1>
             </div>
-            <div className="leading-[40px]  mr-20">
-              <span className="  items-center bg-[#f1f5e8] rounded-sm text-[#ff8811]">
-                <FaStar />
+            <div className="leading-[40px] mr-20  md:text-start text-center">
+              <span className="md:text-start flex-auto  items-center bg-[#f1f5e8] rounded-sm text-[#ff8811]">
+                <FaStar className="flex mx-auto" />
               </span>
               <p className="font-normal">Average Ratings</p>
               <h1 className="font-[800] text-[40px]">{ratingAvg}</h1>
             </div>
-            <div className="leading-[40px]  mr-20">
+            <div className="leading-[40px] mr-20 md:text-start text-center">
               <span className="  items-center bg-[#f1f5e8] rounded-sm text-[#00d390]">
-                <img className="w-[16px]" src={likeImg} alt="" />
+                <img className="w-[16px] flex mx-auto" src={likeImg} alt="" />
               </span>
               <p className="font-normal">Total Reviews</p>
               <h1 className="font-[800] text-[40px]">{reviews}</h1>
             </div>
           </div>
-
           <button
             disabled={installed}
             onClick={handleInstall}
-            className="rounded-lg text-white btn text-[18px] font-semibold bg-[#00d390] mt-5"
+            className="mx-auto rounded-lg text-white btn text-[18px] font-semibold bg-[#00d390] mt-5"
           >
-            {installed ? "Installed" : `Install Now${size}MB`}
+            {installed ? "Installed" : `Install Now ${size}MB`}
           </button>
         </div>
       </div>
-
       <div className="max-w-6xl mx-auto">
         <Rechart ratings={ratings}></Rechart>
       </div>

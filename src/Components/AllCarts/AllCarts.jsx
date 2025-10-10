@@ -3,16 +3,14 @@ import useHooks from "../Hooks/useHooks";
 import AllCart from "../AllCart/AllCart";
 import loadingImg from "../../assets/logo.png";
 import { IoSearch } from "react-icons/io5";
-
+import ErrorPage from "../ErrorPage/ErrorPage";
 const AllCarts = () => {
   const [apps] = useHooks();
   const [loading, setLoading] = useState(true);
-
   const [search, setSearch] = useState("");
   const [searchApp, setSearchApp] = useState([]);
   const [searchloading, setsearchLoading] = useState(false);
   const termLowToCase = search.trim().toLowerCase();
-
   useEffect(() => {
     setsearchLoading(true);
     const timer = setTimeout(() => {
@@ -25,7 +23,7 @@ const AllCarts = () => {
         setSearchApp(apps);
       }
       setsearchLoading(false);
-    }, 300);
+    }, 100);
     return () => clearTimeout(timer);
   }, [termLowToCase, apps]);
   useEffect(() => {
@@ -45,7 +43,7 @@ const AllCarts = () => {
         </p>
         <div className="flex md:justify-between flex-col md:flex-row mt-5 ">
           <h3 className="text-[#001931] text-[22px] font-semibold">
-            {} Apps Found
+            {searchApp.length} Apps Found
           </h3>
           <div className="relative">
             <IoSearch className="absolute md:left-[12px] left-[100px]  md:translate-y-9/10 translate-y-12/9 text-gray-500" />
@@ -59,7 +57,6 @@ const AllCarts = () => {
           </div>
         </div>
       </div>
-
       <div className="max-w-6xl mx-auto my-10">
         {loading ? (
           <div className="flex justify-center items-center h-[150px]">
@@ -75,11 +72,11 @@ const AllCarts = () => {
         ) : (
           <>
             {!searchloading ? (
-              <div className="grid md:grid-cols-4 grid-cols-1 gap-5">
+              searchApp.length>0?<div className="grid md:grid-cols-4 grid-cols-1 gap-5">
                 {searchApp.map((allCart) => (
                   <AllCart key={allCart.id} allCart={allCart}></AllCart>
                 ))}
-              </div>
+              </div>:<ErrorPage></ErrorPage>
             ) : (
               <div className="flex justify-center items-center h-[300px]">
                 <img

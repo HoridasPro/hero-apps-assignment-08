@@ -7,7 +7,6 @@ const getBookData = () => {
     return [];
   }
 };
-
 const addToBookDB = (id) => {
   const storedBookData = getBookData();
   if (!storedBookData.includes(id)) {
@@ -19,7 +18,6 @@ const addToBookDB = (id) => {
     return false;
   }
 };
-
 const removeStoredData = (id) => {
   const storedData = getBookData();
   const updatedData = storedData.filter((storeddId) => storeddId !== id);

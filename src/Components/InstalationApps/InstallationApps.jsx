@@ -9,7 +9,6 @@ const InstallationApps = () => {
   const [apps] = useHooks();
   const [installation, setInstallation] = useState([]);
   const [sort, setSort] = useState("");
-
   const handleSort = (type) => {
     setSort(type);
     if (type === "High-Low") {
@@ -36,18 +35,16 @@ const InstallationApps = () => {
       setInstallation(installtionApps);
     }
   }, [apps]);
-
   const RemoveUnstall = (id) => {
     const updated = installation.filter((app) => app.id !== id);
-     toast("✅ App Install Successfully !", {
+    toast("✅ App Unstall Successfully !", {
       position: "top-center",
-      autoClose: 2000,
+      autoClose: 1000,
       style: { backgroundColor: "#fff", color: "#000" },
     });
-
-
     setInstallation(updated);
     removeStoredData(id);
+    <div>not fund</div>
   };
   const [loading, setLoading] = useState(true);
   useEffect(() => {
@@ -109,7 +106,7 @@ const InstallationApps = () => {
           </div>
         </>
       )}
-          <ToastContainer />
+      <ToastContainer />
     </div>
   );
 };

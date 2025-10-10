@@ -1,12 +1,11 @@
-// import React, { useState } from "react";
-import { IoSearch } from "react-icons/io5";
-import AllCarts from "../../AllCarts/AllCarts";
-// import App from "../../App/App";
+import React from 'react';
+import AllCarts from '../../AllCarts/AllCarts';
+
 const Apps = () => {
   return (
-    <>
+    <div>
       <AllCarts></AllCarts>
-    </>
+    </div>
   );
 };
 
